@@ -1,0 +1,11 @@
+/* Media Flip Carousel · cx-mfc */
+.cx-mfc { --cx-mfc-w: 260px; --cx-mfc-y: 0px; --cx-mfc-esp: 5px; overflow: hidden; }
+.cx-mfc-palco { position: relative; height: calc(min(var(--cx-mfc-w), 50vw) * 1.4 + 120px); perspective: 1600px; perspective-origin: 50% 40%; transform-style: preserve-3d; transform: translateY(var(--cx-mfc-y)); outline: none; cursor: grab; user-select: none; }
+.cx-mfc-palco.is-arrastando { cursor: grabbing; }
+.cx-mfc-card { position: absolute; left: 50%; top: 50%; width: min(var(--cx-mfc-w), 50vw); aspect-ratio: 5 / 7; transform-style: preserve-3d; cursor: pointer; }
+.cx-mfc-frente, .cx-mfc-verso, .cx-mfc-cam { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; backface-visibility: hidden; }
+.cx-mfc-cam { backface-visibility: visible; background: #d8d4cc; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25); }
+.cx-mfc-frente { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.cx-mfc-frente img, .cx-mfc-frente video, .cx-mfc-verso img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.cx-mfc-verso { background: var(--acento); color: var(--acento-texto); display: grid; place-items: center; font: 700 22px/1 var(--fonte-titulo); }
+.cx-mfc-card:not(.is-ativo) .cx-mfc-frente { filter: brightness(.75); }

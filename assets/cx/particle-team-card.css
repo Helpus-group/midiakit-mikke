@@ -1,0 +1,9 @@
+/* Particle Team Card · cx-particle-team-card */
+.cx-particle-team-card { --cx-pt-card: #f6f3ee; --cx-pt-tinta: #161615; position: relative; width: 320px; max-width: 100%; padding: 16px; border-radius: 20px; background: var(--cx-pt-card); color: var(--cx-pt-tinta);
+  display: grid; gap: 14px; box-shadow: 0 24px 50px -24px rgb(0 0 0 / .6); }
+.cx-pt-indice { position: absolute; top: 24px; left: 26px; z-index: 1; font: 600 12px/1 var(--fonte-texto); letter-spacing: .1em; }
+.cx-pt-tela { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
+.cx-pt-tela canvas { display: block; width: 100%; height: 100%; }
+.cx-pt-info { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 6px 4px; }
+.cx-pt-info h3 { margin: 0; font: 700 20px/1.1 var(--fonte-titulo); letter-spacing: -.02em; }
+.cx-pt-info p { margin: 0; font-size: 13px; opacity: .65; text-align: right; }

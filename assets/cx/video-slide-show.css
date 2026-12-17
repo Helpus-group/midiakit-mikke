@@ -1,0 +1,24 @@
+/* Video Slide Show · cx-vss */
+.cx-vss { --cx-vss-w: 420px; --cx-vss-ar: 3 / 4; display: grid; gap: 26px; overflow: hidden; padding: 20px 0; }
+.cx-vss-palco { display: grid; justify-items: center; perspective: 1400px; transform-style: preserve-3d; cursor: grab; outline: none; user-select: none; }
+.cx-vss-palco.is-arrastando { cursor: grabbing; }
+.cx-vss-palco:focus-visible { outline: 2px solid var(--acento); outline-offset: 6px; }
+.cx-vss-card { grid-area: 1 / 1; width: min(var(--cx-vss-w), 72vw); aspect-ratio: var(--cx-vss-ar); transition: opacity .4s; }
+.cx-vss-card:not(.is-ativo) { cursor: pointer; }
+.cx-vss-in { position: relative; width: 100%; height: 100%; border-radius: calc(var(--raio) * 1.5); overflow: hidden; background: #000; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .8); transition: transform .6s var(--ease); }
+.cx-vss-card.is-ativo:hover .cx-vss-in { transform: scale(1.03); }
+.cx-vss-in video, .cx-vss-in img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.cx-vss-tit { position: absolute; left: 16px; bottom: 16px; padding: 7px 13px; border-radius: 99px; background: rgb(0 0 0 / .5); color: #fff; font: 500 13px/1 var(--fonte-texto); backdrop-filter: blur(8px); opacity: 0; transition: opacity .4s; }
+.cx-vss-card.is-ativo .cx-vss-tit { opacity: 1; }
+.cx-vss-barra { display: flex; gap: 10px; justify-content: center; }
+.cx-vss-som { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linha); background: var(--fundo-2); color: var(--texto); display: grid; place-items: center; cursor: pointer; }
+.cx-vss-som svg { width: 20px; height: 20px; }
+.cx-vss-som[aria-pressed="false"] .cx-vss-onda, .cx-vss-som[aria-pressed="true"] .cx-vss-x { display: none; }
+.cx-vss-setas { display: flex; gap: 10px; justify-content: center; }
+.cx-vss-setas button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo-2) 80%, transparent); color: var(--texto); display: grid; place-items: center; cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease); backdrop-filter: blur(8px); }
+.cx-vss-setas button:hover { background: var(--acento); color: var(--acento-texto); border-color: transparent; }
+.cx-vss-setas button:active { transform: scale(.92); }
+.cx-vss-setas svg { width: 20px; height: 20px; }
+.cx-vss-pontos { display: flex; gap: 8px; justify-content: center; }
+.cx-vss-pontos button { width: 8px; height: 8px; padding: 0; border-radius: 99px; border: 0; background: var(--linha); cursor: pointer; transition: width .4s var(--ease), background .3s; }
+.cx-vss-pontos button.is-ativo { width: 26px; background: var(--acento); }
