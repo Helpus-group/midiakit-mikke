@@ -13,7 +13,7 @@
       if (!poucoMov) new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var pr = v.play(); if (pr) pr.catch(function () {}); } else v.pause(); }, { threshold: .2 }).observe(el);
       return;
     }
-    var caixa = el.querySelector(".cx-pt-tela"), cv = el.querySelector("canvas"), cx = cv.getContext("2d"), P = [], W = 0, H = 0, d = 1, mouse = null, rodando = false, visivel = false, img = new Image();
+    var caixa = el.querySelector(".cx-pt-tela"), cv = el.querySelector("canvas"), cx = cv.getContext("2d"), P = [], W = 0, H = 0, d = 1, mouse = null, tinta = "#161615", rodando = false, visivel = false, img = new Image();
     var SP = num(o.espaco, 6), DS = num(o.ponto, 88) / 100, SC = num(o.espalhar, 25) / 100, RM = num(o.raioMouse, 70);
     img.crossOrigin = "anonymous"; img.onload = montar; img.src = o.imagem || "";
     function montar() {
@@ -23,7 +23,7 @@
       var ri = img.naturalWidth / img.naturalHeight, rc = cols / rows, sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
       if (ri > rc) { sw = sh * rc; sx = (img.naturalWidth - sw) / 2; } else { sh = sw / rc; sy = (img.naturalHeight - sh) / 2; }
       tc.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows); var px; try { px = tc.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
-      P = []; var tinta = getComputedStyle(el).getPropertyValue("--cx-pt-tinta").trim() || "#161615"; cx.fillStyle = tinta;
+      P = []; tinta = getComputedStyle(el).getPropertyValue("--cx-pt-tinta").trim() || "#161615";
       var bg = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).map(Number), escuro = (bg[0] * .299 + bg[1] * .587 + bg[2] * .114) / 255 < .5;
       for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
         var k = (y * cols + x) * 4, l = (px[k] * .299 + px[k + 1] * .587 + px[k + 2] * .114) / 255, r = (escuro ? l : 1 - l) * SP * .5 * DS; if (r < .35) continue;
@@ -32,7 +32,7 @@
       }
       desenhar(); ligar();
     }
-    function desenhar() { cx.clearRect(0, 0, W, H); cx.beginPath(); for (var i = 0; i < P.length; i++) { var p = P[i]; cx.moveTo(p.x + p.r, p.y); cx.arc(p.x, p.y, p.r, 0, 6.283); } cx.fill(); }
+    function desenhar() { cx.fillStyle = tinta; cx.clearRect(0, 0, W, H); cx.beginPath(); for (var i = 0; i < P.length; i++) { var p = P[i]; cx.moveTo(p.x + p.r, p.y); cx.arc(p.x, p.y, p.r, 0, 6.283); } cx.fill(); }
     function passo() {
       var mexe = false;
       for (var i = 0; i < P.length; i++) {

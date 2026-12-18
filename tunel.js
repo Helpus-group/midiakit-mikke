@@ -43,12 +43,16 @@ function textura() {
     g.font = `400 ${tam}px "Bebas Neue"`;
     const w = g.measureText(t).width;
     if (w > L * .94) { tam *= (L * .94) / w; g.font = `400 ${tam}px "Bebas Neue"`; }
-    g.fillStyle = (i % 3 === 1) ? "#b04de0" : "#f2f0ee";
+    g.fillStyle = "#f2f0ee";
     g.fillText(t, 0, passo * .04);
     g.restore();
   });
   return { c, A, L };
 }
+
+/* se o navegador derrubar o WebGL, some com o canvas (senão vira um quadro branco) */
+canvas.addEventListener("webglcontextlost", () => { canvas.style.visibility = "hidden"; });
+canvas.addEventListener("webglcontextrestored", () => { canvas.style.visibility = ""; });
 
 let renderer, scene, cam, grupo, externo, interno, fantasma, matFrente, ok = false;
 const R = 1;

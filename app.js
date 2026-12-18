@@ -19,7 +19,9 @@
   /* copiar release */
   $$("[data-copiar]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var t = $$(b.dataset.copiar + " p").map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); }).join("\n\n");
+      /* no desktop copia a aba aberta; no celular, o curto inteiro */
+      var alvo = matchMedia("(max-width: 900px)").matches ? "#rel-curto" : ".rel-painel.ativo";
+      var t = $$(alvo + " p").map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); }).join("\n\n");
       var ok = function () { avisar("Release copiado"); };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, function () { prompt("Copie o release:", t); });
       else prompt("Copie o release:", t);
@@ -141,8 +143,75 @@
   /* clubes: a foto do card vira fundo com filtro no celular */
   $$(".clube[data-imagem]").forEach(function (c) { c.style.setProperty("--img", "url(" + c.dataset.imagem + ")"); });
 
-  /* bio no celular: um parágrafo aberto e "Ver mais" */
-  var verMais = $(".ver-mais"), rel = $("#release");
+  /* abas com setas do teclado */
+  function setasTab(bts, ir) {
+    bts.forEach(function (b, i) {
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        e.preventDefault(); var n = (i + d + bts.length) % bts.length; ir(n); bts[n].focus();
+      });
+    });
+  }
+  function marcarTab(bts, n) { bts.forEach(function (b, i) { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; }); }
+
+  /* release: curto e completo */
+  var relTabs = $$(".rel-tabs button"), relPaineis = $$(".rel-painel");
+  function abrirRel(n) { marcarTab(relTabs, n); relPaineis.forEach(function (p, i) { p.classList.toggle("ativo", i === n); }); }
+  relTabs.forEach(function (b, i) { b.addEventListener("click", function () { abrirRel(i); }); });
+  setasTab(relTabs, abrirRel);
+
+  /* biografia: a barra enche no tempo de leitura e passa para o próximo momento */
+  (function () {
+    var palco = $(".hist-palco"), passos = $$(".hist-passo"), mom = $$(".hist-momento"), fotos = $$(".hist-fotos img");
+    var barras = passos.map(function (p) { return $("i b", p); }), btP = $(".hist-pausa");
+    var tempos = mom.map(function (m) { return 4000 + m.textContent.split(/\s+/).length * 330; });
+    var at = 0, k = 0, ult = 0, vis = false, sobre = false, pausado = reduz;
+    function botao() { btP.textContent = pausado ? "▶" : "❚❚"; btP.setAttribute("aria-label", pausado ? "Continuar" : "Pausar"); }
+    function pintar() { barras[at].style.transform = "scaleX(" + (reduz ? 1 : k).toFixed(4) + ")"; }
+    function ir(n) {
+      barras[at].style.transform = "";
+      at = (n + mom.length) % mom.length; k = 0; marcarTab(passos, at);
+      passos.forEach(function (p, i) { p.classList.toggle("ativo", i === at); p.classList.toggle("feito", i < at); });
+      mom.forEach(function (m, i) { m.classList.toggle("ativo", i === at); });
+      fotos.forEach(function (f, i) { f.classList.toggle("ativo", i === at); });
+      pintar();
+    }
+    function quadro(t) {
+      if (!vis) return;
+      var dt = Math.min(100, t - ult); ult = t;
+      if (!pausado && !sobre) { k += dt / tempos[at]; if (k >= 1) ir(at + 1); else pintar(); }
+      requestAnimationFrame(quadro);
+    }
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting; if (v === vis) return;
+      vis = v; if (v) { ult = performance.now(); requestAnimationFrame(quadro); }
+    }, { rootMargin: "-25% 0px" }).observe(palco);
+    /* as fotos escondidas não carregam sozinhas: busca todas quando a seção se aproxima */
+    var ioF = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      ioF.disconnect(); fotos.forEach(function (f) { f.loading = "eager"; });
+    }, { rootMargin: "800px 0px" });
+    ioF.observe(palco);
+    passos.forEach(function (p, i) { p.addEventListener("click", function () { ir(i); }); });
+    setasTab(passos, ir);
+    $(".hist-ant").addEventListener("click", function () { ir(at - 1); });
+    $(".hist-prox").addEventListener("click", function () { ir(at + 1); });
+    btP.addEventListener("click", function () { pausado = !pausado; botao(); });
+    /* mouse em cima do texto segura a leitura; no celular, deslizar troca o momento */
+    var txt = $(".hist-textos"), x0 = null, y0 = 0;
+    txt.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") sobre = true; });
+    txt.addEventListener("pointerleave", function () { sobre = false; });
+    palco.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    palco.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) ir(at + (dx < 0 ? 1 : -1));
+    });
+    botao(); pintar();
+  })();
+
+  /* release no celular: um parágrafo aberto e "Ver mais" */
+  var verMais = $(".ver-mais"), rel = $(".release");
   verMais.addEventListener("click", function () {
     var ab = !rel.classList.contains("aberto");
     rel.classList.toggle("aberto", ab); verMais.setAttribute("aria-expanded", ab);
@@ -182,7 +251,7 @@
     });
   });
 
-  /* glitch roxo nos títulos: no hover e, de vez em quando, sozinho */
+  /* glitch nos títulos: no hover e, de vez em quando, sozinho */
   var gls = $$(".tit-largo, .tit-sec, .bio-tit, .kit-l2, .faixa-info h3, .book-frase");
   gls.forEach(function (el) { el.classList.add("gl"); });
   if (!reduz) {
@@ -221,24 +290,6 @@
     if (!reduz) requestAnimationFrame(flutuar);
   }
   });
-
-  /* frase: o branco vira roxo onde passa por cima das fotos */
-  var roxa = $(".frase-roxa"), fraseSec = $(".frase");
-  function pintarRoxo() {
-    if (!roxa) return;
-    var r = fraseSec.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return requestAnimationFrame(pintarRoxo);
-    var base = roxa.getBoundingClientRect(), d = "";
-    $$(".frase .cx-cs-item").forEach(function (it) {
-      if (getComputedStyle(it).zIndex !== "1") return;
-      var b = it.getBoundingClientRect();
-      var x = b.left - base.left, y = b.top - base.top;
-      d += "M" + x.toFixed(1) + " " + y.toFixed(1) + "h" + b.width.toFixed(1) + "v" + b.height.toFixed(1) + "h" + (-b.width).toFixed(1) + "Z";
-    });
-    roxa.style.clipPath = "path('" + (d || "M0 0Z") + "')";
-    requestAnimationFrame(pintarRoxo);
-  }
-  requestAnimationFrame(pintarRoxo);
 
   /* ===== rodapé: stickers caem com a rolagem e podem ser arrastados ===== */
   function iniciarStickers() {
