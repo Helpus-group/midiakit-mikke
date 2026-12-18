@@ -6,6 +6,13 @@
     var o = el.dataset, st = el.style; el.classList.add("cx-particle-team-card");
     if (o.corCard) st.setProperty("--cx-pt-card", o.corCard); if (o.corTinta) st.setProperty("--cx-pt-tinta", o.corTinta);
     el.innerHTML = '<span class="cx-pt-indice">' + (o.indice || "") + '</span><div class="cx-pt-tela"><canvas aria-hidden="true"></canvas></div><div class="cx-pt-info"><h3>' + (o.nome || "") + "</h3><p>" + (o.cargo || "") + "</p></div>";
+    if (o.video) { /* com vídeo no lugar das partículas: mudo, em loop, só quando visível */
+      var v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true");
+      if (o.poster) v.poster = o.poster; v.src = o.video; el.classList.add("com-video");
+      var tv = el.querySelector(".cx-pt-tela"); tv.innerHTML = ""; tv.appendChild(v);
+      if (!poucoMov) new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var pr = v.play(); if (pr) pr.catch(function () {}); } else v.pause(); }, { threshold: .2 }).observe(el);
+      return;
+    }
     var caixa = el.querySelector(".cx-pt-tela"), cv = el.querySelector("canvas"), cx = cv.getContext("2d"), P = [], W = 0, H = 0, d = 1, mouse = null, rodando = false, visivel = false, img = new Image();
     var SP = num(o.espaco, 6), DS = num(o.ponto, 88) / 100, SC = num(o.espalhar, 25) / 100, RM = num(o.raioMouse, 70);
     img.crossOrigin = "anonymous"; img.onload = montar; img.src = o.imagem || "";

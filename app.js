@@ -42,7 +42,7 @@
   addEventListener("resize", function () { clearTimeout(encaixar.t); encaixar.t = setTimeout(encaixar, 120); });
 
   /* rolagem: topo e hero presa até a logo encostar no topo */
-  var hero = $(".hero"), heroLogo = $(".hero-logo"), rod = $(".rodape");
+  var hero = $(".hero"), heroLogo = $(".hero-logo"), heroFoto = $(".hero-foto"), rod = $(".rodape");
   var vh = innerHeight;
   function topoH() { return topo.offsetHeight || 58; }
   function rolar() {
@@ -50,6 +50,7 @@
     var p = reduz ? 0 : clamp(y / curso, 0, 1);
     var dy = (topoH() + 4) - heroLogo.offsetTop;
     heroLogo.style.transform = "translate(-50%, " + (dy * p).toFixed(1) + "px)";
+    heroFoto.style.opacity = (1 - .6 * p).toFixed(3); /* escurece enquanto a logo sobe */
     topo.classList.toggle("pos", y >= curso - 2);
     topo.classList.toggle("fundo", y > curso + vh * .3);
     topo.classList.toggle("no-rodape", rod.getBoundingClientRect().top < topoH());
@@ -58,12 +59,12 @@
   addEventListener("scroll", function () { if (!pedido) { pedido = true; requestAnimationFrame(function () { pedido = false; rolar(); }); } }, { passive: true });
   addEventListener("resize", function () { vh = innerHeight; rolar(); });
 
-  /* carregamento: palavras em corte rápido → logo com glitch → cortinas vermelha e roxa */
+  /* carregamento: palavras em corte rápido → logo com glitch → cortinas branca e roxa */
   var intro = $(".intro"), flash = $(".intro-flash"), flashB = $(".intro-flash b"), conta = $(".intro-conta");
   var heroImg = $(".hero-foto img");
   var fontes = document.fonts ? document.fonts.ready : Promise.resolve();
   var foto = new Promise(function (ok) { if (heroImg.complete) ok(); else { heroImg.onload = ok; heroImg.onerror = ok; } });
-  var pronto = Promise.race([Promise.all([fontes, foto]), new Promise(function (ok) { setTimeout(ok, 4000); })]);
+  var pronto = Promise.race([Promise.all([fontes, foto]), new Promise(function (ok) { setTimeout(ok, 3000); })]);
   function liberar() {
     document.body.classList.remove("carregando");
     document.body.classList.add("pronto");
@@ -72,7 +73,7 @@
   (function abertura() {
     if (reduz) { intro.classList.add("fim"); liberar(); return; }
     var palavras = ["Groove e atitude", "Bass e malemolência", "Minimal no máximo", "O grave é sério", "Pouca pressa", "Muito groove", "Tech House", "Minimal"];
-    var cores = ["f-preto", "f-verm", "f-roxo"], passo = 115, i = 0, t0 = performance.now(), total = 2300;
+    var cores = ["f-preto", "f-branco", "f-roxo"], passo = 115, i = 0, t0 = performance.now(), total = 2300;
     (function contar(t) { var k = clamp((t - t0) / total, 0, 1); conta.textContent = String(Math.round(k * 100)).padStart(3, "0"); if (k < 1) requestAnimationFrame(contar); })(t0);
     fontes.then(function () {
       (function corte() {
@@ -95,6 +96,22 @@
       });
     }
   })();
+
+  /* hero: baixa só o vídeo que serve para a tela; sem movimento, fica o poster */
+  var heroV = $(".hero-foto video");
+  if (heroV && !reduz) {
+    var emPe = matchMedia("(max-aspect-ratio: 4/5)"), heroVis = true;
+    var tocarHero = function () { var pr = heroV.play(); if (pr) pr.catch(function () {}); };
+    var escolherHero = function () {
+      heroV.classList.remove("tocando");
+      heroV.src = emPe.matches ? heroV.dataset.celular : heroV.dataset.desktop;
+      if (heroVis) tocarHero();
+    };
+    heroV.addEventListener("playing", function () { heroV.classList.add("tocando"); });
+    emPe.addEventListener("change", escolherHero);
+    escolherHero();
+    new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; if (heroVis) tocarHero(); else heroV.pause(); }).observe(hero);
+  }
 
   /* contadores */
   var ioN = new IntersectionObserver(function (es) {
@@ -133,7 +150,7 @@
     verMais.lastElementChild.textContent = ab ? "−" : "+";
   });
 
-  /* mídia kit 2027: caminho de fotinhas (filtro vermelho/roxo) atrás do cursor */
+  /* mídia kit 2027: caminho de fotinhas (filtro branco/roxo) atrás do cursor */
   var rastro = $(".rastro"), kit = $(".kit");
   if (rastro && !reduz) {
     var fotos = rastro.dataset.fotos.split(/\s+/), iF = 0, ult = null, nF = 0;
@@ -143,7 +160,7 @@
       if (ult && Math.hypot(x - ult[0], y - ult[1]) < (innerWidth < 700 ? 60 : 95)) return;
       ult = [x, y];
       var d = document.createElement("div");
-      d.className = "rastro-f " + (nF++ % 2 ? "rf-roxo" : "rf-verm");
+      d.className = "rastro-f " + (nF++ % 2 ? "rf-roxo" : "rf-branco");
       d.innerHTML = '<img src="' + fotos[iF++ % fotos.length] + '" alt="">';
       d.style.left = x + "px"; d.style.top = y + "px";
       d.style.setProperty("--g", ((Math.random() - .5) * 14).toFixed(1) + "deg");
@@ -165,7 +182,7 @@
     });
   });
 
-  /* glitch vermelho/roxo nos títulos: no hover e, de vez em quando, sozinho */
+  /* glitch roxo nos títulos: no hover e, de vez em quando, sozinho */
   var gls = $$(".tit-largo, .tit-sec, .bio-tit, .kit-l2, .faixa-info h3, .book-frase");
   gls.forEach(function (el) { el.classList.add("gl"); });
   if (!reduz) {
@@ -205,7 +222,7 @@
   }
   });
 
-  /* frase: o vermelho vira roxo onde passa por cima das fotos */
+  /* frase: o branco vira roxo onde passa por cima das fotos */
   var roxa = $(".frase-roxa"), fraseSec = $(".frase");
   function pintarRoxo() {
     if (!roxa) return;

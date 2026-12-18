@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/fotos/hero.webp">
+<link rel="preload" as="image" href="assets/videos/hero-desktop.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/videos/hero-celular.webp" media="(max-aspect-ratio: 4/5)">
 <link rel="stylesheet" href="assets/cx/media-flip-carousel.css">
 <link rel="stylesheet" href="assets/cx/circle-expand-card.css">
 <link rel="stylesheet" href="assets/cx/particle-team-card.css">
@@ -58,14 +59,14 @@
 <!-- 00 · HERO (Le Rêve) -->
 <section class="hero" id="topo" aria-label="MIKKE">
   <div class="hero-palco">
-    <figure class="hero-foto"><img src="assets/fotos/hero.webp" alt="MIKKE de óculos escuros e jaqueta branca, fundo preto" width="1333" height="2000" fetchpriority="high"></figure>
+    <figure class="hero-foto"><picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/videos/hero-celular.webp"><img src="assets/videos/hero-desktop.webp" alt="MIKKE no palco, com a logo no telão e a plateia à frente" width="1920" height="1080" fetchpriority="high"></picture><video data-desktop="assets/videos/hero-desktop.mp4" data-celular="assets/videos/hero-celular.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></figure>
     <h1 class="hero-logo"><span class="logo-m"></span><span class="sr">MIKKE</span></h1>
   </div>
 </section>
 
 <!-- MÍDIA KIT 2027 (Define your impact) -->
 <section class="kit" aria-label="Mídia kit 2027">
-  <div class="rastro" aria-hidden="true" data-fotos="assets/fotos/f01.webp assets/fotos/f02.webp assets/fotos/f03.webp assets/fotos/f04.webp assets/fotos/f06.webp assets/fotos/f07.webp assets/fotos/f08.webp assets/fotos/f09.webp assets/fotos/hero.webp assets/fotos/f10.webp"></div>
+  <div class="rastro" aria-hidden="true" data-fotos="assets/fotos/f11.webp assets/fotos/f01.webp assets/fotos/f02.webp assets/fotos/f03.webp assets/fotos/f04.webp assets/fotos/f06.webp assets/fotos/f07.webp assets/fotos/f08.webp assets/fotos/f09.webp assets/fotos/hero.webp assets/fotos/f10.webp"></div>
   <h2 class="kit-tit"><span class="kit-l1">Mídia kit</span><span class="kit-l2">2027</span></h2>
   <ul class="kit-tags"><li>Tech House</li><li>DJ e produtor</li><li>Minimal</li></ul>
   <p class="kit-frase">Desde 2020 na cena eletrônica do Paraná.</p>
@@ -73,14 +74,14 @@
 
 <!-- 01 · BIO (Build value) -->
 <section class="bio" id="bio">
-  <figure class="bio-foto" data-cx="glitch-slices" data-gatilho="hover" data-fatias="9" data-forca="4"><img src="assets/fotos/f05-corte.webp" alt="MIKKE em fundo vermelho" width="900" height="1200" loading="lazy"></figure>
+  <figure class="bio-foto" data-cx="glitch-slices" data-gatilho="hover" data-fatias="9" data-forca="4"><img src="assets/fotos/f05-corte.webp" alt="MIKKE de óculos escuros, em preto e branco" width="900" height="1200" loading="lazy"></figure>
   <div class="bio-txt">
     <p class="rot"><b>(01)</b> Bio</p>
     <h2 class="bio-tit">Ousadia no detalhe, <em>malemolência no groove.</em></h2>
     <div class="release" id="release">
       <p>Maykon Albuquerque, conhecido artisticamente como Mikke, é DJ e produtor musical natural de Rebouças, Paraná, atualmente residente em Irati/PR. Sua trajetória na música eletrônica começou por volta de 2020, impulsionada pelo contato com a cena eletrônica e pela presença em eventos e clubes que contribuíram para sua formação musical.</p>
       <p>Em 2021, deu um passo importante em sua jornada ao adquirir seus primeiros equipamentos e iniciar seus estudos na AIMEC, onde teve aulas com Jayboo, referência na produção musical brasileira. Desde então, vem aprofundando seus conhecimentos e desenvolvendo também sua identidade como produtor musical, explorando novas possibilidades sonoras e aprimorando sua técnica.</p>
-      <p>Ao longo de sua trajetória, Mikke passou por importantes clubes e eventos, entre eles Park Art, Box46, Cavan 77, Win Club, Patanegra Club, Park Dance e Eletrô Party, além de apresentações em festas particulares e outros espaços da cena eletrônica. Sua atuação também se estende por diferentes cidades do Paraná, como Curitiba, Campo Largo, Irati e Porto União.</p>
+      <p>Ao longo de sua trajetória, Mikke passou por importantes clubes e eventos, entre eles Park Art, Box46, Cavan 77, Win Club, Patanegra Club, Park Dance e Eletrô Party, além de apresentações em festas particulares e outros espaços da cena eletrônica.</p>
       <p>Musicalmente, transita entre o Tech House e o Minimal, construindo sets marcados por grooves envolventes, linhas rítmicas e atmosferas que refletem suas principais influências: Beltran, Louie Cut, Duarte e ENNEBR.</p>
       <p>Movido pela constante busca por evolução artística, Mikke dedica-se também à produção musical, com o objetivo de desenvolver uma sonoridade própria e ampliar sua expressão dentro da música eletrônica. Sua trajetória é marcada pela dedicação, pelo aperfeiçoamento contínuo e pela vontade de explorar novos caminhos na cena eletrônica brasileira.</p>
     </div>
@@ -97,7 +98,7 @@
   </div>
 </section>
 
-<div class="faixa faixa-verm" aria-hidden="true"><div class="faixa-trilho"><span>Groove. Minimal. Tech House. Groove. Minimal. Tech House.&nbsp;</span><span>Groove. Minimal. Tech House. Groove. Minimal. Tech House.&nbsp;</span></div></div>
+<div class="faixa faixa-branca" aria-hidden="true"><div class="faixa-trilho"><span>Groove. Minimal. Tech House. Groove. Minimal. Tech House.&nbsp;</span><span>Groove. Minimal. Tech House. Groove. Minimal. Tech House.&nbsp;</span></div></div>
 
 <!-- 02 · CILINDRO → TÚNEL → VÍDEO (Foliohub) -->
 <section class="reel" id="reel" aria-label="Ao vivo">
@@ -108,11 +109,11 @@
     </ul>
     <h2 class="reel-tit" aria-hidden="true"><span class="reel-a">Ao</span><span class="reel-b">vivo</span></h2>
     <div class="reel-video">
-      <video class="reel-fundo" src="assets/videos/win-club-previa.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <video class="reel-fundo" src="assets/videos/pista-1-previa.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="reel-quadro">
-        <video class="reel-v" src="assets/videos/win-club.mp4" poster="assets/videos/win-club.jpg" muted loop playsinline preload="none"></video>
+        <video class="reel-v" src="assets/videos/pista-1.mp4" poster="assets/videos/pista-1.jpg" muted loop playsinline preload="none"></video>
         <button class="reel-som" aria-pressed="false">Ouvir com som <span aria-hidden="true">♪</span></button>
-        <p class="reel-leg">Win Club</p>
+        <p class="reel-leg">Na pista</p>
       </div>
     </div>
     <p class="reel-dica" aria-hidden="true">[ role ]</p>
@@ -163,7 +164,7 @@
   <div data-cx="collage-spread" data-velocidade-texto=".62" data-proporcao="1.4" data-proporcao-celular="1" data-descer="18" data-abrir="14">
     <img src="assets/fotos/hero.webp" alt="" loading="lazy">
     <img src="assets/fotos/f08.webp" alt="" loading="lazy">
-    <img src="assets/fotos/f04.webp" alt="" loading="lazy">
+    <img src="assets/fotos/f11.webp" alt="" loading="lazy">
     <img src="assets/fotos/f02.webp" alt="" loading="lazy">
     <img src="assets/fotos/f09.webp" alt="" loading="lazy">
     <div data-texto class="frase-txt"><p class="frase-p">Minimal na essência, gigante na intenção e atitude.</p><p class="frase-p frase-roxa" aria-hidden="true">Minimal na essência, gigante na intenção e atitude.</p></div>
@@ -175,13 +176,14 @@
   <p class="rot"><b>(04)</b> Na pista</p>
   <h2 class="tit-largo" data-encaixe>Na pista</h2>
   <div class="vss" data-cx="video-slide-show" data-formato="9/16" data-largura="320" data-espaco="40" data-profundidade="300" data-desfoque="8" data-auto="7">
-    <video data-item src="assets/videos/box46.mp4" poster="assets/videos/box46.jpg" title="Box46" muted loop playsinline preload="none"></video>
-    <video data-item src="assets/videos/eletro-party.mp4" poster="assets/videos/eletro-party.jpg" title="Eletrô Party" muted loop playsinline preload="none"></video>
-    <video data-item src="assets/videos/cavan77.mp4" poster="assets/videos/cavan77.jpg" title="Cavan 77" muted loop playsinline preload="none"></video>
-    <video data-item src="assets/videos/palco-1.mp4" poster="assets/videos/palco-1.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
-    <video data-item src="assets/videos/patanegra.mp4" poster="assets/videos/patanegra.jpg" title="Patanegra Club" muted loop playsinline preload="none"></video>
-    <video data-item src="assets/videos/win-club.mp4" poster="assets/videos/win-club.jpg" title="Win Club" muted loop playsinline preload="none"></video>
-    <video data-item src="assets/videos/palco-2.mp4" poster="assets/videos/palco-2.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-1.mp4" poster="assets/videos/pista-1.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-2.mp4" poster="assets/videos/pista-2.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-3.mp4" poster="assets/videos/pista-3.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-4.mp4" poster="assets/videos/pista-4.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-5.mp4" poster="assets/videos/pista-5.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-6.mp4" poster="assets/videos/pista-6.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-7.mp4" poster="assets/videos/pista-7.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
+    <video data-item src="assets/videos/pista-8.mp4" poster="assets/videos/pista-8.jpg" title="Ao vivo" muted loop playsinline preload="none"></video>
   </div>
 </section>
 
@@ -194,21 +196,21 @@
   <div class="nums">
     <div class="num"><b><span class="conta" data-ate="2020">2020</span></b><span>início na cena</span></div>
     <div class="num"><b><span class="conta" data-ate="7">7</span></b><span>clubes e eventos</span></div>
-    <div class="num"><b><span class="conta" data-ate="4">4</span></b><span>cidades: Curitiba, Campo Largo, Irati e Porto União</span></div>
+    <div class="num"><b><span class="conta" data-ate="3">3</span></b><span>lançamentos: Ride the Light, Sentimento e Evi Go</span></div>
   </div>
   <div class="clubes">
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/hero.webp" data-indice="01" data-nome="Box46" data-cargo="Clube" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f04.webp" data-indice="02" data-nome="Cavan 77" data-cargo="Clube" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f08.webp" data-indice="03" data-nome="Win Club" data-cargo="Clube" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f01.webp" data-indice="04" data-nome="Patanegra Club" data-cargo="Clube" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f09.webp" data-indice="05" data-nome="Park Art" data-cargo="Evento" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f07.webp" data-indice="06" data-nome="Eletrô Party" data-cargo="Festa" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f02.webp" data-indice="07" data-nome="Park Dance" data-cargo="Evento" data-cor-tinta="#f2f0ee" data-espaco="5"></article>
-    <div class="clube clube-txt"><p>+ festas particulares e outros espaços da cena eletrônica do Paraná.</p><span>Passe o mouse nos cards</span></div>
+    <article class="clube" data-cx="particle-team-card" data-video="assets/videos/clube-box46.mp4" data-poster="assets/videos/clube-box46.jpg" data-indice="01" data-nome="Box46" data-cargo="Clube" data-espaco="5"></article>
+    <article class="clube" data-cx="particle-team-card" data-video="assets/videos/clube-cavan77.mp4" data-poster="assets/videos/clube-cavan77.jpg" data-indice="02" data-nome="Cavan 77" data-cargo="Clube" data-espaco="5"></article>
+    <article class="clube" data-cx="particle-team-card" data-video="assets/videos/clube-win-club.mp4" data-poster="assets/videos/clube-win-club.jpg" data-indice="03" data-nome="Win Club" data-cargo="Clube" data-espaco="5"></article>
+    <article class="clube" data-cx="particle-team-card" data-video="assets/videos/clube-patanegra.mp4" data-poster="assets/videos/clube-patanegra.jpg" data-indice="04" data-nome="Patanegra Club" data-cargo="Clube" data-espaco="5"></article>
+    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f09.webp" data-indice="05" data-nome="Park Art" data-cargo="Evento" data-espaco="5"></article>
+    <article class="clube" data-cx="particle-team-card" data-video="assets/videos/clube-eletro-party.mp4" data-poster="assets/videos/clube-eletro-party.jpg" data-indice="06" data-nome="Eletrô Party" data-cargo="Festa" data-espaco="5"></article>
+    <article class="clube" data-cx="particle-team-card" data-imagem="assets/fotos/f02.webp" data-indice="07" data-nome="Park Dance" data-cargo="Evento" data-espaco="5"></article>
+    <div class="clube clube-txt"><p>+ festas particulares e outros espaços da cena eletrônica do Paraná.</p></div>
   </div>
 </section>
 
-<div class="faixa faixa-verm" aria-hidden="true"><div class="faixa-trilho faixa-volta"><span>Mikke. Mikke. Mikke. Mikke. Mikke. Mikke.&nbsp;</span><span>Mikke. Mikke. Mikke. Mikke. Mikke. Mikke.&nbsp;</span></div></div>
+<div class="faixa faixa-branca" aria-hidden="true"><div class="faixa-trilho faixa-volta"><span>Mikke. Mikke. Mikke. Mikke. Mikke. Mikke.&nbsp;</span><span>Mikke. Mikke. Mikke. Mikke. Mikke. Mikke.&nbsp;</span></div></div>
 
 <!-- 06 · FOTOS (Featured / Our craft) -->
 <section class="fotos" id="fotos">
@@ -217,17 +219,20 @@
     <h2 class="tit-sec">Fotos <em>em alta</em></h2>
     <a class="bt bt-cheio" href="https://drive.google.com/drive/folders/1oefeAsh1YoAhWxrjvTpxIUmjCpPvbIKk" target="_blank" rel="noopener">Presskit · fotos em alta <span aria-hidden="true">↗</span></a>
   </div>
-  <div class="flip" data-cx="media-flip-carousel" data-verso="assets/fotos/verso-verm.webp" data-largura="340" data-abertura="170" data-auto="3" data-espessura="1.4">
+  <div class="flip" data-cx="media-flip-carousel" data-verso="assets/fotos/verso-branco.webp" data-largura="340" data-abertura="170" data-auto="3" data-espessura="1.4">
     <img data-item src="assets/fotos/f03.webp" alt="MIKKE com a mão no queixo, fundo amarelo">
+    <img data-item src="assets/fotos/f11.webp" alt="MIKKE na cabine, com a logo no telão">
     <img data-item src="assets/fotos/f06.webp" alt="MIKKE de mãos unidas, fundo branco">
     <img data-item src="assets/fotos/f08.webp" alt="MIKKE tocando de fone, luz roxa">
     <img data-item src="assets/fotos/f02.webp" alt="MIKKE sentado, círculo de luz vermelha">
     <img data-item src="assets/fotos/f07.webp" alt="MIKKE ajustando os óculos, fundo branco">
+    <img data-item src="assets/fotos/f12.webp" alt="Palco do MIKKE com fumaça e telão rosa">
     <img data-item src="assets/fotos/hero.webp" alt="MIKKE de jaqueta branca, fundo preto">
     <img data-item src="assets/fotos/f01.webp" alt="MIKKE sentado no banco, fundo amarelo">
     <img data-item src="assets/fotos/f09.webp" alt="MIKKE de costas na cabine, pista cheia">
+    <img data-item src="assets/fotos/f13.webp" alt="MIKKE no palco, visto da plateia">
     <img data-item src="assets/fotos/f04.webp" alt="MIKKE olhando para o lado, fundo branco">
-    <img data-item src="assets/fotos/f05.webp" alt="MIKKE em fundo vermelho">
+    <img data-item src="assets/fotos/f05.webp" alt="MIKKE de óculos escuros, em preto e branco">
     <img data-item src="assets/fotos/f10.webp" alt="MIKKE ajustando os óculos escuros">
   </div>
   <p class="flip-dica">Arraste ou clique nas fotos dos lados</p>
@@ -268,7 +273,7 @@
 
 </main>
 
-<!-- RODAPÉ VERMELHO (hero do Foliohub · stickers) -->
+<!-- RODAPÉ BRANCO (hero do Foliohub · stickers) -->
 <footer class="rodape" id="rodape">
   <div class="rod-topo">
     <ul><li><a href="https://www.instagram.com/listenmikke" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://open.spotify.com/artist/3LV6kd9XexS8z05JNfKvF3" target="_blank" rel="noopener">Spotify</a></li><li><a href="https://on.soundcloud.com/wP6c35v4D8BhqmKf9K" target="_blank" rel="noopener">SoundCloud</a></li><li><a href="https://tiktok.com/@listenmikke" target="_blank" rel="noopener">TikTok</a></li></ul>
